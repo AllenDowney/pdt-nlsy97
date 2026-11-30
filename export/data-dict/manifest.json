@@ -1,6 +1,6 @@
 {
  "pdt_version": "0.2.7",
- "inputs_sha256": "0f46a226d048c9d98e2b996ad5d9d81397ad74b4930bad64bbadea8ac38163eb",
+ "inputs_sha256": "8d8055f89b091cd8a36299500a63dc8821d64efd495bdffbd08c41afbbc4306a",
  "generator_sha256": "51ee29c7fe01cff38a99fa945fed4206710ce9fe23c8c5eed12521755b89fc5d",
  "dataset": "nlsy97",
  "spec": "0.1.0",

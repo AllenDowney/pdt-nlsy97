@@ -11,7 +11,7 @@ publisher:
   url: "https://www.nlsinfo.org/"
 url: "https://www.nlsinfo.org/content/cohorts/nlsy97"
 scope: "chosen to show how the panel's files work: the identifiers, the weight and design variables, the interview date, age and reason for non-interview in each round, a few created variables on schooling, income, marital status and work, questions on health, mood, smoking and drinking, and the monthly marital-status array"
-description: "The NLSY97 follows a sample of American youth born between 1980 and 1984: 8,984 respondents, aged 12 to 17 when first interviewed in 1997. NLS tries to interview all of them in every round: every year from 1997 (round 1) to 2011 (round 15), and every two years since (round 21 began in 2023). Not everyone is interviewed every round: 6,569 were interviewed in 2023. The Bureau of Labor Statistics sponsors and directs the survey, the Center for Human Resource Research (CHRR) at The Ohio State University manages it, and NORC at the University of Chicago conducts the interviews."
+description: "The NLSY97 follows a sample of American youth born between 1980 and 1984: 8,984 respondents, aged 12 to 17 when first interviewed in 1997. NLS tries to interview all of them in every round: every year from 1997 (round 1) to 2011 (round 15), and every two years since (round 21 began in 2023). Not everyone is interviewed every round: 6,569 were interviewed in round 21 (counted in the data). The Bureau of Labor Statistics sponsors and directs the survey, the Center for Human Resource Research (CHRR) at The Ohio State University manages it, and NORC at the University of Chicago conducts the interviews."
 citation: "Bureau of Labor Statistics, U.S. Department of Labor. National Longitudinal Survey of Youth 1997 cohort, 1997-2023 (rounds 1-21). Produced and distributed by the Center for Human Resource Research (CHRR), The Ohio State University. Columbus, OH: 2026."
 # Terms are decided by a person, never by an agent or this template (STANDARD.md §8).
 # Quote what the terms pages say in `summary`, then have a person set each field
@@ -23,7 +23,8 @@ terms:
     NLS makes its public-use data available at no cost, through its NLS Investigator or as whole-cohort
     downloads (https://www.nlsinfo.org/content/getting-started/accessing-data, read 2026-11-29). It suggests
     citations for the data (https://www.nlsinfo.org/bibliography/citing-nls-data). Its System Use Notification
-    limits use of CHRR's website and Investigator to their "intended, lawful purposes". None of these pages
+    (https://www.nlsinfo.org/system-use-notification) limits use of CHRR's website and Investigator to their
+    "intended, lawful purposes". None of these pages
     says whether the public-use files may be redistributed. Geocode data are restricted-use, available only by
     application, and aren't used here.
   basis: >
@@ -136,9 +137,11 @@ releases:
       note: >
         SAMPLING_WEIGHT_CC is the weight for one round: each round's row has that round's weight, and
         it is 0 for a respondent who didn't take part in the round. Weights have two implied decimal
-        places, which an extract divides out; each round's weights then sum to 19,378,453, the figure in
-        NLS's Table 1 (checked in the data, 2026-11-29). NLS says its weights are specific to one round and
-        offers a custom weighting program for analyses that use several rounds; summed over the rows of
+        places, which an extract divides out; each round's weights then sum to about 19.38 million (NLS's
+        Table 1 gives 19,378,452 to 19,378,455 by round; the data agree, checked 2026-11-29). NLS says its
+        weights are specific to one round and offers a custom weighting program for analyses that use several
+        rounds; NLS's other round weights, SAMPLING_PANEL_WEIGHT (for respondents in every round) and
+        MORTADJ_SAMPWEIGHT (adjusted for mortality), aren't in this repository; summed over the rows of
         several rounds, SAMPLING_WEIGHT_CC counts each person once for each round they took part in. The
         variance stratum and PSU, VSTRAT and VPSU, are in the person file, one pair per respondent; join
         them on PUBID. NLS: "Without these design variables, statistical software will assume a simple

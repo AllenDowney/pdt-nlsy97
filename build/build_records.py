@@ -177,8 +177,8 @@ def build_record(name, table, entries, measure, spec, tokens):
                                    "source": TYPES_SOURCE,
                                    "note": "From the question name, as NLS's Types of Variables page describes: "
                                            "CV_ names are variables NLS created from several answers, KEY! names "
-                                           "are symbols survey staff set before round 1, and event history "
-                                           "arrays are created; the weight, variance stratum, variance PSU and "
+                                           "are round-1 symbols, which NLS's interview software uses to route "
+                                           "the interview, and event history variables are created; the weight, variance stratum, variance PSU and "
                                            "reason for non-interview are named here."}
     notes = []
     titles = collections.OrderedDict()

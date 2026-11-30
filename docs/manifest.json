@@ -1,7 +1,7 @@
 {
- "pdt_version": "0.2.6",
- "inputs_sha256": "623dcfe00591e4000f2b20bccb299b51d8423c6bfd95c0586c2dac8e8ed4019b",
- "generator_sha256": "2fcd048f45b3dea8a69792e087e403eaa4d25e6b00d13b71730d62c9c9357e63",
+ "pdt_version": "0.2.7",
+ "inputs_sha256": "0f46a226d048c9d98e2b996ad5d9d81397ad74b4930bad64bbadea8ac38163eb",
+ "generator_sha256": "51ee29c7fe01cff38a99fa945fed4206710ce9fe23c8c5eed12521755b89fc5d",
  "dataset": "nlsy97",
  "files": [
   ".nojekyll",

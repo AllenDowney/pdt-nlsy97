@@ -223,8 +223,9 @@ def build_record(name, table, entries, measure, spec, tokens):
             record["questions"].append(q)
         if any("reference_period" in q for q in record["questions"]):
             fields["questions"] = {"origin": "publisher", "source": CODEBOOK,
-                                   "note": "Text from the codebook; reference_period from the text by rule "
-                                           f"nlsy_reference_period {RULE_VERSION} (STANDARD.md §4.1)."}
+                                   "note": "The codebook's text. The period it refers to (such as \"in the past "
+                                           "30 days\" or \"since the last interview\") is read from the text by rule "
+                                           f"nlsy_reference_period {RULE_VERSION}."}
     notes += sorted({" ".join(e["text"][len("COMMENT:"):].split()) for e in es if e["text"].startswith("COMMENT:")})
     universes = collections.OrderedDict()
     for e in es:

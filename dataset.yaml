@@ -84,6 +84,9 @@ releases:
 - id: 1997-2023
   label: NLSY97 cohort data, 1997-2023 (rounds 1-21)
   status: current
+  note: 'NLS''s NLSY97 cohort page (https://www.nlsinfo.org/content/cohorts/nlsy97, read 2026-11-29): "Data are now
+    available from Round 1 (1997-1998) to Round 21 (2023-2024). A brief COVID-19 supplement was fielded in spring
+    2021; these data are also included in the NLSY97 data release."'
   sources:
   - nlsy97-all-1997-2023
   - nlsy97-codebook

@@ -42,6 +42,32 @@ GO_TO = re.compile(r"\s*\(Go To [A-Z]\d{5}\.\d{2}\)\s*$")
 
 # Rule nlsy_reserved_codes: NLS reserves -1 to -5 for every variable and prints each one's count
 # under its codebook entry. The types come from the labels.
+# Rule nlsy_variable_type: what kind of variable a question name is, from NLS's "Types of Variables"
+# page: names starting CV_ are created variables (made by NLS from several answers); KEY! names are
+# round-1 symbols (set by survey staff to route the interview); event-history arrays are created.
+TYPES_SOURCE = "nlsy97-types-of-variables"
+WEIGHTS_SOURCE = "nlsy97-weights-design-effects"
+DESIGN = {"SAMPLING_WEIGHT_CC": "weight", "VSTRAT": "design", "VPSU": "design", "RNI": "administrative"}
+
+
+def variable_type(name, arrays):
+    if name in DESIGN:
+        return DESIGN[name]
+    if name.startswith("CV_") or any(name.startswith(a + "_") for a in arrays):
+        return "computed"
+    if name.startswith("KEY!"):
+        return "administrative"
+    return None
+
+
+# Rule nlsy_round_title: a title that differs between rounds only in its round number
+# ("ROUND 21 SAMPLING WEIGHT ...") is given without it.
+ROUND_IN_TITLE = re.compile(r"^ROUND \d+ ")
+
+# Labels the codebook gives to a bin of values ("29: Age 29 or greater", "30 TO 31: Age 30 or
+# greater") rather than to a code: the data hold the exact values.
+BIN_LABEL = re.compile(r"\b(or greater|or more|or older)\s*$", re.I)
+
 RESERVED = {-1: ("Refusal", ["refused"], None),
             -2: ("Don't know", ["dk"], None),
             -3: ("Invalid skip", ["no_answer"], "An invalid skip: the respondent wasn't asked a question they should have been."),
@@ -110,6 +136,29 @@ def is_valid_token(t):
     return t not in ("", "-1", "-2", "-3", "-4", "-5")
 
 
+def norm(label):
+    return re.sub(r"[^a-z0-9]+", " ", label.lower()).strip()
+
+
+def labels_note(labels, rounds):
+    """The codebook's labels for one code, each with the rounds it was used in."""
+    def spans(years):
+        idx = sorted(rounds.index(y) for y in years)
+        runs, start = [], idx[0]
+        for a, b in zip(idx, idx[1:] + [None]):
+            if b != a + 1:
+                runs.append(str(rounds[start]) if start == a else f"{rounds[start]}-{rounds[a]}")
+                start = b
+        return ", ".join(runs)
+    merged = collections.OrderedDict()    # labels that differ only in case or punctuation are one label
+    for label, years in labels.items():
+        key = norm(label)
+        first, ys = merged.get(key, (label, []))
+        merged[key] = (label, ys + years)  # shown in its latest form
+    return "The codebook's label in each round: " + "; ".join(
+        f"\"{l}\" ({spans(sorted(y, key=rounds.index))})" for l, y in merged.values()) + "."
+
+
 def years_text(years):
     return ", ".join(map(str, years))
 
@@ -120,18 +169,48 @@ def build_record(name, table, entries, measure, spec, tokens):
     hand = {"origin": "hand", "author": spec["author"], "date": spec["date"]}
     fields = {"measure": hand}
     record = {"dataset": DATASET, "release": spec["release"], "table": table, "name": name, "label": last["title"]}
+    vtype = variable_type(name, spec.get("arrays", {}).get(table, {}))
+    if vtype:
+        record["variable_type"] = vtype
+        fields["variable_type"] = {"origin": "rule", "rule": "nlsy_variable_type", "rule_version": RULE_VERSION,
+                                   "source": TYPES_SOURCE,
+                                   "note": "From the question name, as NLS's Types of Variables page describes: "
+                                           "CV_ names are variables NLS created from several answers, KEY! names "
+                                           "are symbols survey staff set before round 1, and event history "
+                                           "arrays are created; the weight, variance stratum, variance PSU and "
+                                           "reason for non-interview are named here."}
     notes = []
     titles = collections.OrderedDict()
     for e in es:
         titles.setdefault(e["title"], []).append(e["year"])
-    if len(titles) > 1:
-        fields["label"] = {"origin": "publisher", "source": CODEBOOK, "note": "The latest survey year's title."}
-        notes.append("Titles by year: " + "; ".join(f"{t} ({years_text(y)})" for t, y in titles.items()))
+    plain = {ROUND_IN_TITLE.sub("", t) for t in titles}
+    if len(titles) > 1 and len(plain) == 1:
+        record["label"] = plain.pop()
+        fields["label"] = {"origin": "rule", "rule": "nlsy_round_title", "rule_version": RULE_VERSION,
+                           "source": CODEBOOK,
+                           "note": "The codebook's title, which differs between rounds only in its round "
+                                   "number (\"ROUND 21 ...\"), given without it."}
+    elif len(titles) > 1:
+        fields["label"] = {"origin": "publisher", "source": CODEBOOK,
+                           "note": "The latest round's title. The codebook's titles by round: "
+                                   + "; ".join(f"{t} ({years_text(y)})" for t, y in titles.items()) + "."}
     wordings = collections.OrderedDict()
     for e in es:
         if e["text"] and not e["text"].startswith("COMMENT:"):
             wordings.setdefault(" ".join(e["text"].split()), []).append(e["year"])
-    if wordings:
+    # A created variable keeps its text as a question only when the text states a reference period,
+    # which pdt.panel reads (questions[].reference_period); otherwise the text describes it.
+    describes = vtype in ("weight", "design", "administrative") or (
+        vtype == "computed" and not any(reference_period(w) for w in wordings))
+    if wordings and describes:
+        last_text = list(wordings)[-1]
+        record["description"] = last_text
+        fields["description"] = {"origin": "publisher", "source": CODEBOOK,
+                                 "note": "The codebook's text for the latest round, which describes the "
+                                         "variable rather than giving a question asked."
+                                         + ("" if len(wordings) == 1 else " Earlier rounds' text: "
+                                            + "; ".join(f"\"{w}\" ({years_text(y)})" for w, y in list(wordings.items())[:-1]) + ".")}
+    elif wordings:
         record["questions"] = []
         for t, y in wordings.items():
             q = {"text": t, "waves": y}
@@ -155,11 +234,14 @@ def build_record(name, table, entries, measure, spec, tokens):
     elif stated:  # a universe by wave (STANDARD.md §4.1); years whose entry states none are left out
         record["universe"] = [{"text": u, "waves": y} for u, y in stated]
         if len(stated) < len(universes):
-            notes.append("The codebook states no universe for " + years_text(universes.get("", [])) + ".")
+            fields["universe"] = {"origin": "publisher", "source": CODEBOOK,
+                                  "note": "The codebook states no universe for "
+                                          + years_text(universes.get("", [])) + "."}
     # Codes: the latest year's label; n is the codebook's count summed over the years, which is the
     # count in the long table.
     values, counts, lows, highs, relabeled = {}, collections.Counter(), [], [], []
     by_wave = collections.defaultdict(list)   # code -> [{wave, n}], the codebook's count in each year
+    labels_by_code = {}                       # code -> {label: [years]}, the codebook's label in each year
     for e in es:
         for code, (_, n) in e["reserved"].items():
             by_wave[code].append({"wave": e["year"], "n": n})
@@ -169,10 +251,11 @@ def build_record(name, table, entries, measure, spec, tokens):
                 highs.append(code[1])
                 continue
             label = GO_TO.sub("", label).strip()
-            if not label:
+            if not label or (measure in ("continuous", "count") and BIN_LABEL.search(label)):
                 lows.append(code)
                 highs.append(code)
                 continue
+            labels_by_code.setdefault(code, collections.OrderedDict()).setdefault(label, []).append(e["year"])
             if code in values and values[code].lower() != label.lower():
                 relabeled.append(f"{code}: '{values[code]}' -> '{label}' ({e['year']})")
             values[code] = label
@@ -184,21 +267,28 @@ def build_record(name, table, entries, measure, spec, tokens):
             reserved_n[code] += n
     spans = len(es) > 1
     out_values = [dict({"code": c, "label": l, "kind": "valid", "n": counts[c]},
-                       **({"counts": by_wave[c]} if spans else {})) for c, l in values.items()]
+                       **({"counts": by_wave[c]} if spans else {}),
+                       **({"note": labels_note(labels_by_code[c], [e["year"] for e in es])}
+                          if len({norm(x) for x in labels_by_code.get(c, {})}) > 1 else {}))
+                  for c, l in values.items()]
     for code, (label, types, note) in RESERVED.items():
-        if code in reserved_n:
+        if reserved_n.get(code):   # reserved codes the variable never uses are left out
             out_values.append({"code": code, "label": label, "kind": "missing", "missing_types": types,
                                "n": reserved_n[code], **({"counts": by_wave[code]} if spans else {}),
                                "origin": {"origin": "rule", "rule": "nlsy_reserved_codes", "rule_version": RULE_VERSION,
                                           "source": CODEBOOK,
                                           "note": "NLS reserves -1 to -5 and counts them under every entry; the type "
                                                   "is from the label." + (f" {note}" if note else "")}})
+    if name == "SAMPLING_WEIGHT_CC":
+        out_values.insert(0, {"code": 0, "label": "Did not take part in this round", "kind": "valid",
+                              "origin": {"origin": "publisher", "source": WEIGHTS_SOURCE,
+                                         "note": "NLS's Sample Weights & Design Effects page: \"If a NLSY97 "
+                                                 "respondent has a weight of 0, he or she did not participate in "
+                                                 "that survey round.\""}})
     record["values"] = out_values
     fields["values"] = {"origin": "publisher", "source": CODEBOOK,
                         "note": "The codebook's codes and labels (the latest year's label, without routing such as "
                                 "'(Go To R21895.00)'); counts are the codebook's count in each year, n their sum."}
-    if relabeled:
-        notes.append("Labels that differ by year (beyond case): " + "; ".join(relabeled))
     if lows:
         record["valid_range"] = {"min": min(lows), "max": max(highs), "note": "The codebook's code ranges."}
         fields["valid_range"] = {"origin": "publisher", "source": CODEBOOK}
@@ -206,6 +296,10 @@ def build_record(name, table, entries, measure, spec, tokens):
         record["valid_range"] = {"min": min(e["min"] for e in es), "max": max(e["max"] for e in es),
                                  "note": "The codebook lists no codes; its Min and Max."}
         fields["valid_range"] = {"origin": "publisher", "source": CODEBOOK}
+    top = re.search(r"Topcoded[^*]*?(?=Negative values|\*/|$)", " ".join(" ".join(es[-1]["text"].split()).split("/*")))
+    if top and record.get("valid_range"):
+        record["valid_range"]["top_coded"] = True
+        record["valid_range"]["note"] = "The codebook: \"" + top.group(0).strip() + "\""
     m = re.search(r"(\d+) IMPLIED DECIMAL", " ".join(e["text"] for e in es), re.I)
     if m:
         record["implied_decimals"] = int(m.group(1))

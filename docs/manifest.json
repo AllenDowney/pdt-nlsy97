@@ -1,11 +1,12 @@
 {
- "pdt_version": "0.2.2",
- "inputs_sha256": "33ac0a97fee3d0f190d6b23a954600e45fc08ba514eb18fad862e3a2326e4eab",
- "generator_sha256": "6708a578169493f69fc6f399572ef26b8ef504c92cfe881d96369c48f83bc0cd",
+ "pdt_version": "0.2.6",
+ "inputs_sha256": "91ad59cd561fa597b4a1f1013bc6927e844abf51a496684e9ad7e19084e7a16a",
+ "generator_sha256": "2fcd048f45b3dea8a69792e087e403eaa4d25e6b00d13b71730d62c9c9357e63",
  "dataset": "nlsy97",
  "files": [
   ".nojekyll",
   "about.html",
+  "groups.html",
   "groups/array-mar-status.html",
   "index.html",
   "releases/1997-2023-person.html",
@@ -13,6 +14,7 @@
   "search-index.js",
   "style.css",
   "using.html",
+  "variables.html",
   "variables/person/CV_SAMPLE_TYPE.html",
   "variables/person/KEY!BDATE_M.html",
   "variables/person/KEY!BDATE_Y.html",

@@ -1,7 +1,7 @@
 {
- "pdt_version": "0.2.2",
- "inputs_sha256": "33ac0a97fee3d0f190d6b23a954600e45fc08ba514eb18fad862e3a2326e4eab",
- "generator_sha256": "6708a578169493f69fc6f399572ef26b8ef504c92cfe881d96369c48f83bc0cd",
+ "pdt_version": "0.2.6",
+ "inputs_sha256": "91ad59cd561fa597b4a1f1013bc6927e844abf51a496684e9ad7e19084e7a16a",
+ "generator_sha256": "2fcd048f45b3dea8a69792e087e403eaa4d25e6b00d13b71730d62c9c9357e63",
  "dataset": "nlsy97",
  "max_tokens": 20000,
  "shards": [
@@ -28,62 +28,56 @@
     {
      "path": "shards/table/1997-2023-person.part1.jsonl",
      "form": "jsonl",
-     "variables": 47,
-     "tokens": 19510
+     "variables": 53,
+     "tokens": 19285
     },
     {
      "path": "shards/table/1997-2023-person.part2.jsonl",
      "form": "jsonl",
-     "variables": 45,
-     "tokens": 19337
+     "variables": 50,
+     "tokens": 19225
     },
     {
      "path": "shards/table/1997-2023-person.part3.jsonl",
      "form": "jsonl",
-     "variables": 43,
-     "tokens": 19403
+     "variables": 48,
+     "tokens": 19342
     },
     {
      "path": "shards/table/1997-2023-person.part4.jsonl",
      "form": "jsonl",
-     "variables": 44,
-     "tokens": 19251
+     "variables": 50,
+     "tokens": 19525
     },
     {
      "path": "shards/table/1997-2023-person.part5.jsonl",
      "form": "jsonl",
-     "variables": 44,
-     "tokens": 19259
+     "variables": 50,
+     "tokens": 19536
     },
     {
      "path": "shards/table/1997-2023-person.part6.jsonl",
      "form": "jsonl",
-     "variables": 44,
-     "tokens": 19270
+     "variables": 50,
+     "tokens": 19557
     },
     {
      "path": "shards/table/1997-2023-person.part7.jsonl",
      "form": "jsonl",
-     "variables": 44,
-     "tokens": 19282
+     "variables": 50,
+     "tokens": 19548
     },
     {
      "path": "shards/table/1997-2023-person.part8.jsonl",
      "form": "jsonl",
-     "variables": 44,
-     "tokens": 19274
-    },
-    {
-     "path": "shards/table/1997-2023-person.part9.jsonl",
-     "form": "jsonl",
-     "variables": 22,
-     "tokens": 9657
+     "variables": 26,
+     "tokens": 10182
     },
     {
      "path": "shards/table/1997-2023-person.txt",
      "form": "txt",
      "variables": 377,
-     "tokens": 14012
+     "tokens": 15265
     }
    ]
   },
@@ -110,20 +104,20 @@
     {
      "path": "shards/table/1997-2023-person-year.part1.jsonl",
      "form": "jsonl",
-     "variables": 11,
-     "tokens": 19124
+     "variables": 15,
+     "tokens": 19036
     },
     {
      "path": "shards/table/1997-2023-person-year.part2.jsonl",
      "form": "jsonl",
-     "variables": 9,
-     "tokens": 8523
+     "variables": 5,
+     "tokens": 5049
     },
     {
      "path": "shards/table/1997-2023-person-year.txt",
      "form": "txt",
      "variables": 20,
-     "tokens": 1112
+     "tokens": 1116
     }
    ]
   },
@@ -149,62 +143,56 @@
     {
      "path": "shards/group/array-mar-status.part1.jsonl",
      "form": "jsonl",
-     "variables": 45,
-     "tokens": 19219
+     "variables": 51,
+     "tokens": 19383
     },
     {
      "path": "shards/group/array-mar-status.part2.jsonl",
      "form": "jsonl",
-     "variables": 45,
-     "tokens": 19406
+     "variables": 50,
+     "tokens": 19550
     },
     {
      "path": "shards/group/array-mar-status.part3.jsonl",
      "form": "jsonl",
-     "variables": 43,
-     "tokens": 19420
+     "variables": 49,
+     "tokens": 19491
     },
     {
      "path": "shards/group/array-mar-status.part4.jsonl",
      "form": "jsonl",
-     "variables": 44,
-     "tokens": 19264
+     "variables": 50,
+     "tokens": 19538
     },
     {
      "path": "shards/group/array-mar-status.part5.jsonl",
      "form": "jsonl",
-     "variables": 44,
-     "tokens": 19274
+     "variables": 50,
+     "tokens": 19551
     },
     {
      "path": "shards/group/array-mar-status.part6.jsonl",
      "form": "jsonl",
-     "variables": 44,
-     "tokens": 19284
+     "variables": 50,
+     "tokens": 19570
     },
     {
      "path": "shards/group/array-mar-status.part7.jsonl",
      "form": "jsonl",
-     "variables": 44,
-     "tokens": 19293
+     "variables": 50,
+     "tokens": 19560
     },
     {
      "path": "shards/group/array-mar-status.part8.jsonl",
      "form": "jsonl",
-     "variables": 44,
-     "tokens": 19286
-    },
-    {
-     "path": "shards/group/array-mar-status.part9.jsonl",
-     "form": "jsonl",
-     "variables": 16,
-     "tokens": 7057
+     "variables": 19,
+     "tokens": 7475
     },
     {
      "path": "shards/group/array-mar-status.txt",
      "form": "txt",
      "variables": 369,
-     "tokens": 13727
+     "tokens": 14976
     }
    ]
   }

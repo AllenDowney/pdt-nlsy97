@@ -15,8 +15,8 @@ sources:
   sha256: 8c513e4804e5b07fce0e6b913258747dcf8707c73bb9ae54cce88dbff6d23c28
   bytes: 475462343
   note: 'A zip of 475 MB (Last-Modified 2026-01-23): nlsy97_all_1997-2023.csv (8.1 GB, 8,984 rows x 305,325 reference-number
-    columns), the same as .dat, the codebook (.cdb), SAS and R read programs, and the tagset (.NLSY97). scripts/extract_slice.py
-    copies the slice''s columns.'
+    columns), the same as .dat, the codebook (.cdb), SAS and R read programs, and the tagset (.NLSY97). pdt-nlsy97 copies
+    out the columns it documents (scripts/extract_slice.py).'
 - id: nlsy97-codebook
   title: NLSY97 1997-2023 codebook (nlsy97_all_1997-2023.cdb, in the cohort zip)
   kind: codebook
@@ -32,3 +32,29 @@ sources:
   bytes: 475462343
   note: 'The member nlsy97_all_1997-2023.cdb (329 MB): one entry per reference number, with the question name, survey
     year, title, question text, universe, codes with counts, and counts of NLS''s reserved codes -1 to -5.'
+- id: nlsy97-types-of-variables
+  title: 'NLSY97: Types of Variables (NLS web page)'
+  kind: other
+  format: html
+  url: https://www.nlsinfo.org/content/cohorts/nlsy97/using-and-understanding-the-data/types-variables-raw-symbols-rosters-created
+  releases:
+  - 1997-2023
+  redistribution: build-only
+  acquisition: manual
+  manual_steps: Read online; nothing is downloaded or stored.
+  fetched_on: '2026-11-29'
+  note: 'Names the kinds of variable: created variables start with CV_ or CVC_, round-1 symbols with KEY!, and every
+    event history variable is created. Read by rule nlsy_variable_type.'
+- id: nlsy97-weights-design-effects
+  title: 'NLSY97: Sample Weights & Design Effects (NLS web page)'
+  kind: other
+  format: html
+  url: https://www.nlsinfo.org/content/cohorts/nlsy97/using-and-understanding-the-data/sample-weights-design-effects
+  releases:
+  - 1997-2023
+  redistribution: build-only
+  acquisition: manual
+  manual_steps: Read online; nothing is downloaded or stored.
+  fetched_on: '2026-11-29'
+  note: 'The weights: two implied decimal places, 0 for a round the respondent did not take part in, one set per
+    round (Table 1 gives each round''s sum); VSTRAT and VPSU for design-corrected standard errors.'

@@ -4,32 +4,34 @@ standard_version: "0.1"
 id: nlsy97
 kind: survey   # STANDARD.md §2.1: survey, administrative or portal
 title: "National Longitudinal Survey of Youth 1997 (NLSY97)"
+short_title: NLSY97
 publisher:
-  name: "U.S. Bureau of Labor Statistics (BLS); produced and distributed by the Center for Human Resource Research (CHRR), The Ohio State University"
+  name: "National Longitudinal Surveys (NLS), U.S. Bureau of Labor Statistics, with the Center for Human Resource Research (CHRR), The Ohio State University"
+  short_name: NLS
   url: "https://www.nlsinfo.org/"
 url: "https://www.nlsinfo.org/content/cohorts/nlsy97"
-description: "BLS\u0027s panel survey of about 9,000 people born in 1980-84, interviewed annually from 1997 to 2011 and every two years since; managed by CHRR at The Ohio State University, interviews by NORC."
-citation: "Bureau of Labor Statistics, U.S. Department of Labor. National Longitudinal Survey of Youth 1997 cohort, 1997-2023 (rounds 1-21). Produced and distributed by the Center for Human Resource Research (CHRR), The Ohio State University. Columbus, OH."
+scope: "chosen to show how the panel's files work: the identifiers, the weight and design variables, the interview date, age and reason for non-interview in each round, a few created variables on schooling, income, marital status and work, questions on health, mood, smoking and drinking, and the monthly marital-status array"
+description: "The NLSY97 follows a sample of American youth born between 1980 and 1984: 8,984 respondents, aged 12 to 17 when first interviewed in 1997. The same people were interviewed every year from 1997 (round 1) to 2011 (round 15), and every two years since; round 21 began in 2023. The Bureau of Labor Statistics sponsors and directs the survey, the Center for Human Resource Research (CHRR) at The Ohio State University manages it, and NORC at the University of Chicago conducts the interviews."
+citation: "Bureau of Labor Statistics, U.S. Department of Labor. National Longitudinal Survey of Youth 1997 cohort, 1997-2023 (rounds 1-21). Produced and distributed by the Center for Human Resource Research (CHRR), The Ohio State University. Columbus, OH: 2026."
 # Terms are decided by a person, never by an agent or this template (STANDARD.md §8).
 # Quote what the terms pages say in `summary`, then have a person set each field
 # to ship or build-only and fill reviewed_by and reviewed_on. `unknown` blocks
 # shipping anything that depends on it.
 terms:
   url: https://www.nlsinfo.org/content/getting-started/accessing-data
-  summary: 'What NLS says (read 2026-11-20): public-use data are
-    available at no cost through the NLS Investigator, and whole-cohort files are posted for download (https://www.nlsinfo.org/content/access-data-investigator/accessing-data-cohorts);
-    "It is not necessary to get an account to browse data, but an account is necessary to save datasets online"
-    (https://www.nlsinfo.org/content/getting-started/accessing-data). The suggested citation is at https://www.nlsinfo.org/bibliography/citing-nls-data.
-    The site''s System Use Notification limits use of the Investigator to "intended, lawful purposes". No statement
-    about redistributing the public-use files was found. Geocode data are restricted (a separate application) and
-    aren''t used here.'
+  summary: >
+    NLS makes its public-use data available at no cost, through its NLS Investigator or as whole-cohort
+    downloads (https://www.nlsinfo.org/content/getting-started/accessing-data, read 2026-11-29). It suggests
+    citations for the data (https://www.nlsinfo.org/bibliography/citing-nls-data). Its System Use Notification
+    limits use of CHRR's website and Investigator to their "intended, lawful purposes". None of these pages
+    says whether the public-use files may be redistributed. Geocode data are restricted-use, available only by
+    application, and aren't used here.
   data: ship
   documentation: ship
   metadata: ship
   llm_processing: allowed
   reviewed_by: Allen Downey
   reviewed_on: '2026-11-20'
-  notice: "Source: Bureau of Labor Statistics, U.S. Department of Labor, National Longitudinal Survey of Youth 1997 cohort, public-use data, rounds 1-21. Cite as NLS suggests: https://www.nlsinfo.org/bibliography/citing-nls-data."
 panel:
   id: PUBID
   interview_date: [CV_INTERVIEW_CMONTH]
@@ -77,14 +79,25 @@ releases:
   - nlsy97-codebook
   tables:
   - id: person
-    label: 'One row per respondent: questions asked once, and the sample design'
+    label: Person file
+    description: >
+      One row per respondent (8,984): what was recorded once, in round 1 or across rounds (sex, birth
+      month and year, race and ethnicity, sample type), the variance stratum and PSU, and NLS's monthly
+      marital-status array. NLS publishes one wide file with a column per question and round; this file
+      holds the columns that don't repeat by round.
     sources:
     - nlsy97-all-1997-2023
     - nlsy97-codebook
     key:
     - PUBID
   - id: person_year
-    label: One row per respondent and survey year (21 rows each)
+    label: Person-round file
+    description: >
+      One row per respondent and round: 21 rows for each of the 8,984 respondents (188,664), whether
+      or not they were interviewed in that round. In a round a respondent missed, every question holds
+      NLS's code -5 (non-interview), the weight is 0, and RNI gives the reason. A question not asked in a
+      round is empty in that round's rows. NLS's wide file has a separate column (reference number) for
+      each question in each round; here each question is one column, and SURVEY_YEAR says the round.
     sources:
     - nlsy97-all-1997-2023
     - nlsy97-codebook
@@ -95,6 +108,9 @@ releases:
     - columns:
       - PUBID
       table: person
+      target_columns:
+      - PUBID
+      description: the respondent's row in the person file
     design:
       weights:
       - SAMPLING_WEIGHT_CC
@@ -102,6 +118,11 @@ releases:
       psu: VPSU
       table: person
       key: [PUBID]
-      note: 'SAMPLING_WEIGHT_CC is each year''s cross-sectional weight (the codebook: ''ROUND n SAMPLING WEIGHT
-        CUMULATIVE CASES METHOD''), with 2 implied decimal places. The variance stratum and PSU, VSTRAT and VPSU,
-        are per person, in the person table; join on PUBID.'
+      note: >
+        SAMPLING_WEIGHT_CC is the weight for one round: each round's row has that round's weight, and
+        it is 0 for a respondent who didn't take part in the round. Weights have two implied decimal
+        places, which an extract divides out; each round's weights then sum to about 19.4 million. NLS
+        says its weights are specific to one round and offers a custom weighting program for analyses
+        that use several rounds. The variance stratum and PSU, VSTRAT and VPSU, are in the person file,
+        one pair per respondent; join them on PUBID. NLS's Sample Weights & Design Effects page
+        describes both.

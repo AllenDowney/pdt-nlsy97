@@ -26,12 +26,22 @@ terms:
     limits use of CHRR's website and Investigator to their "intended, lawful purposes". None of these pages
     says whether the public-use files may be redistributed. Geocode data are restricted-use, available only by
     application, and aren't used here.
+  basis: >
+    The NLSY97 is a program of the Bureau of Labor Statistics, which sponsors and directs it; the Center for
+    Human Resource Research (CHRR) at The Ohio State University produces and distributes the public-use files
+    and their codebook under contract with BLS. They are treated here as BLS's publication. BLS's copyright page
+    (https://www.bls.gov/opub/copyright-information.htm, read 2026-11-20) says "everything that we publish, both
+    in hard copy and electronically, is in the public domain, except for previously copyrighted photographs and
+    illustrations" and "You are free to use our public domain material without specific permission, although we
+    do ask that you cite the Bureau of Labor Statistics as the source." So the data, the documentation and
+    pdt-nlsy97's records of them may be shared, citing BLS. Caveat: neither NLS's pages nor BLS's say in so many
+    words that files produced by a contractor fall under that statement; this reading was decided on 2026-11-29.
   data: ship
   documentation: ship
   metadata: ship
   llm_processing: allowed
   reviewed_by: Allen Downey
-  reviewed_on: '2026-11-20'
+  reviewed_on: '2026-11-29'
 panel:
   id: PUBID
   interview_date: [CV_INTERVIEW_CMONTH]

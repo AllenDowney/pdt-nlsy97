@@ -166,7 +166,8 @@ def years_text(years):
 def build_record(name, table, entries, measure, spec, tokens):
     es = sorted(entries, key=lambda e: str(e["year"]))
     last = es[-1]
-    hand = {"origin": "hand", "author": spec["author"], "date": spec["date"]}
+    hand = {"origin": "hand", "author": spec["author"], "date": spec["date"],
+            "note": "Chosen from the codebook's codes, labels and description (build/slice.yaml)."}
     fields = {"measure": hand}
     record = {"dataset": DATASET, "release": spec["release"], "table": table, "name": name, "label": last["title"]}
     vtype = variable_type(name, spec.get("arrays", {}).get(table, {}))
@@ -296,7 +297,7 @@ def build_record(name, table, entries, measure, spec, tokens):
         record["valid_range"] = {"min": min(e["min"] for e in es), "max": max(e["max"] for e in es),
                                  "note": "The codebook lists no codes; its Min and Max."}
         fields["valid_range"] = {"origin": "publisher", "source": CODEBOOK}
-    top = re.search(r"Topcoded[^*]*?(?=Negative values|\*/|$)", " ".join(" ".join(es[-1]["text"].split()).split("/*")))
+    top = re.search(r"Topcoded[^*]*?(?=\*/|$)", " ".join(" ".join(es[-1]["text"].split()).split("/*")))
     if top and record.get("valid_range"):
         record["valid_range"]["top_coded"] = True
         record["valid_range"]["note"] = "The codebook: \"" + top.group(0).strip() + "\""
@@ -368,7 +369,11 @@ def main():
                            "ordered": True,
                            "origin": {"origin": "publisher", "source": CODEBOOK,
                                       "note": "NLSY97 Codebook Supplement, Appendix 6: Event History Creation and "
-                                              "Documentation; one variable per month."}})
+                                              "Documentation; one variable per month, created by NLS from the "
+                                              "marriage and cohabitation questions of every round. For "
+                                              "MAR_STATUS, Appendix 6 says the array begins in \"the month "
+                                              "that the respondent turned 14\" and ends \"in the month that he "
+                                              "or she was last interviewed\"."}})
     tokens, persons = tokens_by_column()
     years = sorted({e["year"] for n in spec["tables"]["person_year"] for e in by_name[n] if isinstance(e["year"], int)})
     problems, report, total = [], [], 0

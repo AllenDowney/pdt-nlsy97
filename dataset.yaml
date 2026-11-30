@@ -11,7 +11,7 @@ publisher:
   url: "https://www.nlsinfo.org/"
 url: "https://www.nlsinfo.org/content/cohorts/nlsy97"
 scope: "chosen to show how the panel's files work: the identifiers, the weight and design variables, the interview date, age and reason for non-interview in each round, a few created variables on schooling, income, marital status and work, questions on health, mood, smoking and drinking, and the monthly marital-status array"
-description: "The NLSY97 follows a sample of American youth born between 1980 and 1984: 8,984 respondents, aged 12 to 17 when first interviewed in 1997. The same people were interviewed every year from 1997 (round 1) to 2011 (round 15), and every two years since; round 21 began in 2023. The Bureau of Labor Statistics sponsors and directs the survey, the Center for Human Resource Research (CHRR) at The Ohio State University manages it, and NORC at the University of Chicago conducts the interviews."
+description: "The NLSY97 follows a sample of American youth born between 1980 and 1984: 8,984 respondents, aged 12 to 17 when first interviewed in 1997. NLS tries to interview all of them in every round: every year from 1997 (round 1) to 2011 (round 15), and every two years since (round 21 began in 2023). Not everyone is interviewed every round: 6,569 were interviewed in 2023. The Bureau of Labor Statistics sponsors and directs the survey, the Center for Human Resource Research (CHRR) at The Ohio State University manages it, and NORC at the University of Chicago conducts the interviews."
 citation: "Bureau of Labor Statistics, U.S. Department of Labor. National Longitudinal Survey of Youth 1997 cohort, 1997-2023 (rounds 1-21). Produced and distributed by the Center for Human Resource Research (CHRR), The Ohio State University. Columbus, OH: 2026."
 # Terms are decided by a person, never by an agent or this template (STANDARD.md §8).
 # Quote what the terms pages say in `summary`, then have a person set each field
@@ -95,8 +95,10 @@ releases:
     description: >
       One row per respondent and round: 21 rows for each of the 8,984 respondents (188,664), whether
       or not they were interviewed in that round. In a round a respondent missed, every question holds
-      NLS's code -5 (non-interview), the weight is 0, and RNI gives the reason. A question not asked in a
-      round is empty in that round's rows. NLS's wide file has a separate column (reference number) for
+      NLS's code -5 (non-interview) and the weight is 0. RNI is the exception: it gives the reason for a
+      missed round (codes 80-121), and from 1999 it also marks completed interviews (codes 60-69); in 1998
+      it is -4 (valid skip) for everyone interviewed, and in 1997, when everyone was interviewed, it is
+      empty. A question not asked in a round is empty in that round's rows. NLS's wide file has a separate column (reference number) for
       each question in each round; here each question is one column, and SURVEY_YEAR says the round.
     sources:
     - nlsy97-all-1997-2023
@@ -121,8 +123,10 @@ releases:
       note: >
         SAMPLING_WEIGHT_CC is the weight for one round: each round's row has that round's weight, and
         it is 0 for a respondent who didn't take part in the round. Weights have two implied decimal
-        places, which an extract divides out; each round's weights then sum to about 19.4 million. NLS
-        says its weights are specific to one round and offers a custom weighting program for analyses
-        that use several rounds. The variance stratum and PSU, VSTRAT and VPSU, are in the person file,
-        one pair per respondent; join them on PUBID. NLS's Sample Weights & Design Effects page
-        describes both.
+        places, which an extract divides out; each round's weights then sum to 19,378,453, the figure in
+        NLS's Table 1 (checked in the data, 2026-11-29). NLS says its weights are specific to one round and
+        offers a custom weighting program for analyses that use several rounds; summed over the rows of
+        several rounds, SAMPLING_WEIGHT_CC counts each person once for each round they took part in. The
+        variance stratum and PSU, VSTRAT and VPSU, are in the person file, one pair per respondent; join
+        them on PUBID. NLS: "Without these design variables, statistical software will assume a simple
+        random sample and underestimate standard errors" (Sample Weights & Design Effects).

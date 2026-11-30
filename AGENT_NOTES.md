@@ -6,15 +6,15 @@ In the NLSY97, a person's answer about a given year, or at a given age, isn't al
 
 **Why answers spread.**
 - **Rounds change frequency.** Rounds 1–15 were annual (1997–2011), rounds 16–21 every two years (2013–2023). Fielding "began in the fall of the survey year and continued through the spring of the following year" ([Interview Methods](https://nlsinfo.org/content/cohorts/nlsy97/intro-to-the-sample/interview-methods)).
-- **People miss rounds and come back.** In the NLSY97 data, 44% of respondents missed at least one round and were interviewed again, and 4.8% of pairs of consecutive interviews skip a round. A round in which a person wasn't interviewed has the code -5 (non-interview) in every variable, and RNI gives the reason.
+- **People miss rounds and come back.** In the NLSY97 data, 44% of respondents missed at least one round and were interviewed again, and 4.8% of pairs of consecutive interviews skip a round. A round in which a person wasn't interviewed has the code -5 (non-interview) in every variable but RNI, which gives the reason (RNI is described on the person-round file's page).
 - **Many questions ask about the time "since the date of last interview" (DLI).** So the reference period is each person's own, from their previous interview to this one. After a missed round it covers the gap: NLS collects "detailed retrospective information about work history, education, training, marital status, and fertility since the date of the respondent's last interview" ([Retention & Reasons for Non-Interview](https://nlsinfo.org/content/cohorts/nlsy97/intro-to-the-sample/retention-reasons-non-interview)).
 - **Wording and universes change by round.** YSAQ-360C asks "since the last interview" through 2011 and "within the past twelve months" in 2013 and 2015. "Ever" questions (YSAQ-359, YSAQ-363) were asked of everyone in 1997, and later only of those who hadn't answered as of the last interview. In each record, `questions[].waves` and the universe by wave say which.
 
 **What NLS recommends.**
 - "Researchers analyzing topics where time periods are critical should carefully examine the reference period of the questions and the actual interview date for individual respondents" ([Interview Methods](https://nlsinfo.org/content/cohorts/nlsy97/intro-to-the-sample/interview-methods)).
-- For the interview date, use CV_INTERVIEW_DATE~M and ~Y (rounds 2 on) or CV_INTERVIEW_CMONTH (continuous months, January 1980 = 1). For the date of the previous interview, find the round the respondent was last interviewed, then take that round's interview date (same page).
+- For the interview date, use CV_INTERVIEW_DATE~M and ~Y (rounds 2 on; not in this repository) or CV_INTERVIEW_CMONTH (continuous months, January 1980 = 1). For the date of the previous interview, find the round the respondent was last interviewed, then take that round's interview date (same page).
 - For status at a point in time, NLS builds **event history arrays**: employment by week, marital and cohabitation status by month, program participation, schooling, arrests and incarceration. "Using these arrays, researchers can extract the status of a respondent at a point in time or over time." They run from age 14 (12 for arrests) to the last interview ([Codebook Supplement, Appendix 6](https://nlsinfo.org/content/cohorts/nlsy97/other-documentation/codebook-supplement/appendix-6-event-history-creation-and)).
-- **Created variables** (CV_ and CVC_ names) resolve common cases: the age at interview (CV_AGE_INT_DATE), "the round in which the respondent was last interviewed" (CVC_RND), and cumulative versions across rounds (CVC_, "regardless of interview status") ([Created Variable Appendices](https://nlsinfo.org/node/411); the CV_HGC_EVER_EDT codebook note).
+- **Created variables** (CV_ and CVC_ names) resolve common cases: the age at interview (CV_AGE_INT_DATE), "the round in which the respondent was last interviewed" (CVC_RND, not in this repository), and cumulative versions across rounds (CVC_, "regardless of interview status") ([Created Variable Appendices](https://nlsinfo.org/node/411); the CV_HGC_EVER_EDT codebook note).
 
 **In this repo.**
 - `person_year` has one row per respondent and survey year, so a question's answers over time are one column.
@@ -39,7 +39,7 @@ In the NLSY97, a person's answer about a given year, or at a given age, isn't al
 
 ```python
 from pdt.panel import Panel, pick
-p = Panel("~/pdt-nlsy97")
+p = Panel(".")  # from the repository folder
 cands = p.answers("YSAQ-360C", 1, year=2005)      # 2005 round: 11 months of 2005; 2006 round: 1 month
 pick(cands, "most_overlap").answer.wave          # 2005, because the policy says so
 ```

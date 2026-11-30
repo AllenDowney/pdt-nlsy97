@@ -1,6 +1,6 @@
 {
  "pdt_version": "0.2.6",
- "inputs_sha256": "91ad59cd561fa597b4a1f1013bc6927e844abf51a496684e9ad7e19084e7a16a",
+ "inputs_sha256": "463cc5057fd1d291d4e23725c6830a62d8f08c200c027fde9912f62a226a9df1",
  "generator_sha256": "2fcd048f45b3dea8a69792e087e403eaa4d25e6b00d13b71730d62c9c9357e63",
  "dataset": "nlsy97",
  "max_tokens": 20000,
@@ -105,7 +105,7 @@
      "path": "shards/table/1997-2023-person-year.part1.jsonl",
      "form": "jsonl",
      "variables": 15,
-     "tokens": 19036
+     "tokens": 19068
     },
     {
      "path": "shards/table/1997-2023-person-year.part2.jsonl",

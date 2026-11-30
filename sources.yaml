@@ -15,7 +15,7 @@ sources:
   sha256: 8c513e4804e5b07fce0e6b913258747dcf8707c73bb9ae54cce88dbff6d23c28
   bytes: 475462343
   note: 'A zip of 475 MB (Last-Modified 2026-01-23): nlsy97_all_1997-2023.csv (8.1 GB, 8,984 rows x 305,325 reference-number
-    columns), the same as .dat, the codebook (.cdb), SAS and R read programs, and the tagset (.NLSY97). pdt-nlsy97 copies
+    columns), a .dat version, the codebook (.cdb), SAS and R read programs, and the tagset (.NLSY97). pdt-nlsy97 copies
     out the columns it documents (scripts/extract_slice.py).'
 - id: nlsy97-codebook
   title: NLSY97 1997-2023 codebook (nlsy97_all_1997-2023.cdb, in the cohort zip)

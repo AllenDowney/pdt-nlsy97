@@ -1,7 +1,7 @@
 {
- "pdt_version": "0.2.16",
+ "pdt_version": "0.3.1",
  "inputs_sha256": "442e6c2328314ba0655696e1dd0728db144125dc2930002b8f9be037c50f88fd",
- "generator_sha256": "ef7c7df8b70c95d45792d6ad99e229093f75c627052a969f8c0c18056666a868",
+ "generator_sha256": "d27c38ec0f40c9aba200f8104e340ebfaf0785692f2a9cbc03f2b4658b5f77d0",
  "dataset": "nlsy97",
  "max_tokens": 20000,
  "shards": [
@@ -41,7 +41,7 @@
      "path": "shards/table/1997-2023-person.part3.jsonl",
      "form": "jsonl",
      "variables": 48,
-     "tokens": 19343
+     "tokens": 19342
     },
     {
      "path": "shards/table/1997-2023-person.part4.jsonl",
@@ -59,7 +59,7 @@
      "path": "shards/table/1997-2023-person.part6.jsonl",
      "form": "jsonl",
      "variables": 50,
-     "tokens": 19558
+     "tokens": 19557
     },
     {
      "path": "shards/table/1997-2023-person.part7.jsonl",
@@ -105,7 +105,7 @@
      "path": "shards/table/1997-2023-person-year.part1.jsonl",
      "form": "jsonl",
      "variables": 15,
-     "tokens": 19069
+     "tokens": 19068
     },
     {
      "path": "shards/table/1997-2023-person-year.part2.jsonl",
@@ -117,7 +117,7 @@
      "path": "shards/table/1997-2023-person-year.txt",
      "form": "txt",
      "variables": 20,
-     "tokens": 1117
+     "tokens": 1116
     }
    ]
   },
@@ -180,7 +180,7 @@
      "path": "shards/group/array-mar-status.part7.jsonl",
      "form": "jsonl",
      "variables": 50,
-     "tokens": 19561
+     "tokens": 19560
     },
     {
      "path": "shards/group/array-mar-status.part8.jsonl",

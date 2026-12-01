@@ -1,7 +1,7 @@
 {
- "pdt_version": "0.2.9",
- "inputs_sha256": "b3d43a0f28c11fc7d42e52d2318a7b96214558cf1577ef771b388c46f1f8535c",
- "generator_sha256": "66a2234668c0ed9c3571650d832d9a37d624782b219ce67d24fcb7c8c2df62b0",
+ "pdt_version": "0.2.16",
+ "inputs_sha256": "442e6c2328314ba0655696e1dd0728db144125dc2930002b8f9be037c50f88fd",
+ "generator_sha256": "ef7c7df8b70c95d45792d6ad99e229093f75c627052a969f8c0c18056666a868",
  "dataset": "nlsy97",
  "max_tokens": 20000,
  "shards": [
@@ -41,7 +41,7 @@
      "path": "shards/table/1997-2023-person.part3.jsonl",
      "form": "jsonl",
      "variables": 48,
-     "tokens": 19342
+     "tokens": 19343
     },
     {
      "path": "shards/table/1997-2023-person.part4.jsonl",
@@ -59,7 +59,7 @@
      "path": "shards/table/1997-2023-person.part6.jsonl",
      "form": "jsonl",
      "variables": 50,
-     "tokens": 19557
+     "tokens": 19558
     },
     {
      "path": "shards/table/1997-2023-person.part7.jsonl",
@@ -105,7 +105,7 @@
      "path": "shards/table/1997-2023-person-year.part1.jsonl",
      "form": "jsonl",
      "variables": 15,
-     "tokens": 19068
+     "tokens": 19069
     },
     {
      "path": "shards/table/1997-2023-person-year.part2.jsonl",
@@ -117,7 +117,7 @@
      "path": "shards/table/1997-2023-person-year.txt",
      "form": "txt",
      "variables": 20,
-     "tokens": 1116
+     "tokens": 1117
     }
    ]
   },
@@ -180,7 +180,7 @@
      "path": "shards/group/array-mar-status.part7.jsonl",
      "form": "jsonl",
      "variables": 50,
-     "tokens": 19560
+     "tokens": 19561
     },
     {
      "path": "shards/group/array-mar-status.part8.jsonl",
@@ -197,5 +197,12 @@
    ]
   }
  ],
- "release_shards": 12
+ "release_shards": 12,
+ "using": [
+  "USING.md",
+  ".github/ISSUE_TEMPLATE/config.yml",
+  ".github/ISSUE_TEMPLATE/data-problem.yml",
+  ".github/ISSUE_TEMPLATE/link-problem.yml",
+  ".github/ISSUE_TEMPLATE/request.yml"
+ ]
 }

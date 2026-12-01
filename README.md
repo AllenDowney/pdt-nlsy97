@@ -33,6 +33,8 @@ NLS public-use data are free and posted for download; NLS asks to be cited (http
 
 ## How to get the data
 
+Start with [`USING.md`](USING.md): install the shared library and `load` variables by name, every release stacked, with a report of where each column came from.
+
 The files are listed in [`sources.yaml`](sources.yaml), with where to get each and its checksum: one 475 MB zip, whose CSV is 8.1 GB. Then copy the slice's columns out of it and write the tables (each step runs under a 6 GB memory cap):
 
 ```bash

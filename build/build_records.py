@@ -325,6 +325,40 @@ def build_record(name, table, entries, measure, spec, tokens):
     return record
 
 
+# Rule nlsy_role (STANDARD §4.1): a record's role from what the build knows. slice.yaml `roles` (hand) gives
+# the rest, and overrides nothing the rule sets.
+ROLE_RULE_VERSION = "0.1"
+ROLE_BY_TYPE = {"weight": "weight", "design": "design", "computed": "recode", "administrative": "administrative"}
+
+
+def set_role(record, keys, spec):
+    name, vtype = record["name"], record.get("variable_type")
+    hand = (spec.get("roles") or {}).get("entries") or {}
+    if name in keys:
+        role, note = "identifier", "In the table's key (dataset.yaml)."
+    elif name in hand:
+        e = hand[name]
+        record["role"] = e["role"]
+        record["provenance"].setdefault("fields", {})["role"] = {
+            "origin": "hand", "author": spec["roles"]["author"], "date": str(spec["roles"]["date"]),
+            "note": " ".join(e["note"].split())}
+        return
+    elif vtype in ROLE_BY_TYPE:
+        role = ROLE_BY_TYPE[vtype]
+        note = {"weight": "The design's weight.", "design": "The design's variance stratum or PSU.",
+                "recode": "A variable NLS created from several answers (CV_ names and event history arrays, "
+                          "NLS's Types of Variables page).",
+                "administrative": "A round-1 symbol (KEY!), which survey staff set to route the interview, or "
+                                  "the reason for non-interview (NLS's Types of Variables page)."}[role]
+    elif "questions" in record:
+        role, note = "answer", "A question asked of the respondent (the codebook gives its text)."
+    else:
+        raise SystemExit(f"no role for {name}: add it to slice.yaml `roles`")
+    record["role"] = role
+    record["provenance"].setdefault("fields", {})["role"] = {
+        "origin": "rule", "rule": "nlsy_role", "rule_version": ROLE_RULE_VERSION, "note": note}
+
+
 def survey_year_record(spec, years, persons):
     rule = {"origin": "rule", "rule": "nlsy_reshape", "rule_version": RULE_VERSION, "source": DATA,
             "note": "The survey year of the codebook entry each cell came from; person_year has one row per "
@@ -392,6 +426,11 @@ def main():
             records.append(rec)
         if table == "person_year":
             records.insert(1, survey_year_record(spec, years, persons))
+        dataset = yaml.safe_load((ROOT / "dataset.yaml").read_text())
+        rel = next(r for r in dataset["releases"] if str(r["id"]) == spec["release"])
+        keys = next(t for t in rel["tables"] if t["id"] == table).get("key") or []
+        for rec in records:
+            set_role(rec, keys, spec)
         write_jsonl(META / "releases" / spec["release"] / table / "variables.jsonl", records)
         report += [f"## {table}", "", f"- {len(records)} records", ""]
         total += len(records)

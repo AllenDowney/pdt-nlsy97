@@ -85,6 +85,7 @@ releases:
 - id: 1997-2023
   label: NLSY97 cohort data, 1997-2023 (rounds 1-21)
   status: current
+  kind: cumulative   # NLS's one cohort file holds every round, with SURVEY_YEAR as the wave column here
   note: 'NLS''s NLSY97 cohort page (https://www.nlsinfo.org/content/cohorts/nlsy97, read 2026-11-29): "Data are now
     available from Round 1 (1997-1998) to Round 21 (2023-2024). A brief COVID-19 supplement was fielded in spring
     2021; these data are also included in the NLSY97 data release."'
@@ -104,6 +105,7 @@ releases:
     - nlsy97-codebook
     key:
     - PUBID
+    shape: as_published
   - id: person_year
     label: Person-round file
     description: >
@@ -120,6 +122,7 @@ releases:
     key:
     - PUBID
     - SURVEY_YEAR
+    shape: long_from_wide   # NLS's wide file has a column per question and round; here one row per round
     references:
     - columns:
       - PUBID
@@ -133,6 +136,7 @@ releases:
       strata: VSTRAT
       psu: VPSU
       table: person
+      table_holds: [VSTRAT, VPSU]
       key: [PUBID]
       note: >
         SAMPLING_WEIGHT_CC is the weight for one round: each round's row has that round's weight, and

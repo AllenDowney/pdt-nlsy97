@@ -49,3 +49,15 @@ tables:
 arrays:
   person:
     MAR_STATUS: categorical
+
+# Roles the rule nlsy_role doesn't settle (STANDARD §4.1).
+roles:
+  author: Claude (PublicDataToolkit Task 82)
+  date: "2026-12-02"
+  entries:
+    CV_SAMPLE_TYPE:
+      role: administrative
+      note: >-
+        Whether the respondent belongs to the cross-sectional sample or the oversample: a fact of how the
+        respondent was selected, fixed at sampling, not computed from their answers, though NLS names it as a
+        created variable.

@@ -1,7 +1,7 @@
 {
- "pdt_version": "0.5.0",
+ "pdt_version": "0.6.0",
  "inputs_sha256": "283fb1db581cf681882a7a4079c6acc19c2048bd3622bcd63bc930dcd670d3f8",
- "generator_sha256": "276a2da125e2647666ed14e612f61b59be0d6f81dacd0925714bc994e39c11ca",
+ "generator_sha256": "00e1b460f804366f5a143649f41dc252c47d20351d5ff8d08f040bb7899bcb3d",
  "dataset": "nlsy97",
  "files": [
   ".nojekyll",
